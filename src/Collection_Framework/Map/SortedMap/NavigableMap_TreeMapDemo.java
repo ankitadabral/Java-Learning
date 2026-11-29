@@ -6,7 +6,7 @@ import java.util.TreeMap;
 // Navigable map is a interface, and it extends Sorted Map Interface
 //And Tree Map directly implements only Navigable Map
 // have some additional method along with the methods by sorted Map and Map
-public class NavigableMapDemo {
+public class NavigableMap_TreeMapDemo {
     public static void main(String[] args) {
         NavigableMap<Integer, String> navigableMap = new TreeMap<>();
         navigableMap.put(1, "One");
