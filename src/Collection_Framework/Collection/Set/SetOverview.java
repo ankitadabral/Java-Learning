@@ -11,6 +11,7 @@ package Collection_Framework.Collection.Set;
 
 
 import java.util.*;
+import java.util.concurrent.ConcurrentSkipListSet;
 
 public class SetOverview {
     public static void main(String[] args) {
@@ -59,6 +60,35 @@ public class SetOverview {
         for(int i : set2){
             System.out.println(i);
         }
+
+        // Method 1  : We can make set or map thread safe by using Collections.synchronizedSet() / Collections.synchronizedMap()
+        Set<Integer> integers = Collections.synchronizedSet(set);
+        //here the new set integers is synchronized
+        //but the original set "set" which we have passed here is not synchronized it is as it is
+        //but it is not recommended to use as there is much more blocking as all the methods
+        //of set are wrapped around synchronized block
+        //and all threads have to wait until another thread is reading or anything
+
+        // so instead of above approach we will use concurrentskiplist set
+        //as it has build in thread safety
+
+        Set<Integer> set3= new ConcurrentSkipListSet<>();
+
+        set.add(50);
+        set.add(10);
+        set.add(30);
+        set.add(10);
+
+        System.out.println(set3);
+
+        // We also have unmodifiable set same as unmodifiable map
+        Set<Integer> set4 = Set.of(1, 5, 6, 23, 34,56,78);
+        // And here there is no restriction like map that only 10 elements we can put
+
+        //And same as map we can also use Collections.set() to make any set unmodifiable
+        Set<Integer> unmodified = Collections.unmodifiableSet(set);
+
+
 
     }
 }
